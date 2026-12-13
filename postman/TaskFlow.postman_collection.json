@@ -1,23 +1,72 @@
 {
   "info": {
     "name": "TaskFlow API",
-    "description": "Task CRUD, request validation and report smoke tests.",
+    "description": "CRUD smoke tests for the TaskFlow REST API. Requests run in order and share the created task ID.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:3000" },
-    { "key": "taskId", "value": "task-001" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
   ],
   "item": [
     {
       "name": "List tasks",
-      "request": { "method": "GET", "url": "{{baseUrl}}/tasks" }
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns HTTP 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('returns a task array and count', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.data).to.be.an('array');",
+              "  pm.expect(body.count).to.eql(body.data.length);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tasks"
+      }
     },
     {
       "name": "Create task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('creates a task with HTTP 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "pm.test('returns a generated task ID', function () {",
+              "  const task = pm.response.json().data;",
+              "  pm.expect(task.id).to.be.a('string').and.not.empty;",
+              "  pm.collectionVariables.set('taskId', task.id);",
+              "});",
+              "pm.test('applies the default status', function () {",
+              "  pm.expect(pm.response.json().data.status).to.eql('todo');",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"title\": \"Prepare sprint demo\",\n  \"description\": \"Review the team task board\",\n  \"priority\": \"high\",\n  \"assignee\": \"Musa\"\n}"
@@ -27,20 +76,95 @@
     },
     {
       "name": "Get task detail",
-      "request": { "method": "GET", "url": "{{baseUrl}}/tasks/{{taskId}}" }
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns HTTP 200 for the created task', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().data.id).to.eql(pm.collectionVariables.get('taskId'));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tasks/{{taskId}}"
+      }
     },
     {
       "name": "Update task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('updates the task', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().data.status).to.eql('completed');",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PATCH",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"status\": \"completed\"\n}" },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"completed\"\n}"
+        },
         "url": "{{baseUrl}}/tasks/{{taskId}}"
       }
     },
     {
       "name": "Delete task",
-      "request": { "method": "DELETE", "url": "{{baseUrl}}/tasks/{{taskId}}" }
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('deletes the task with HTTP 204', function () {",
+              "  pm.response.to.have.status(204);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Confirm task is deleted",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('deleted task returns HTTP 404', function () {",
+              "  pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tasks/{{taskId}}"
+      }
     }
   ]
 }
