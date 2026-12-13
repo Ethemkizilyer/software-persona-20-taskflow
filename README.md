@@ -1,54 +1,41 @@
-# TaskFlow REST API
+# TaskFlow — Görev Yönetimi API'si
 
-TaskFlow is an educational Node.js/Express REST API for a small software team's task workflow. It covers task CRUD, a request logger, and optional status/priority filters and reports.
+Küçük bir yazılım ekibinin görev akışını modelleyen REST API. Proje; CRUD uç noktaları, istek günlüğü, girdi doğrulama, filtreleme, arama ve özet raporlarını kapsar.
 
-## Requirements
+**Kaynak kod:** https://github.com/Ethemkizilyer/software-persona-20-taskflow
 
-- Node.js 20 or newer
+## Gereksinimler ve çalıştırma
+
+- Node.js 20 veya üzeri
 - npm
 
-## Run locally
-
 ```bash
-npm install
+npm ci
 npm start
 ```
 
-The API starts at `http://localhost:3000`. Use `npm run dev` for Node's watch mode and `npm test` for the automated CRUD checks.
+API `http://localhost:3000` adresinde açılır. Geliştirme kipinde `npm run dev`, testlerde `npm test` kullanılır.
 
-## Endpoints
+## Uç noktalar
 
-| Method | Path | Purpose |
+| Yöntem | Yol | Açıklama |
 |---|---|---|
-| GET | `/health` | Health check |
-| GET | `/tasks` | List tasks; optional `status`, `priority`, `assignee`, `sort`, `page`, `limit` |
-| POST | `/tasks` | Create a task |
-| GET | `/tasks/:id` | Get one task |
-| PATCH / PUT | `/tasks/:id` | Update a task |
-| DELETE | `/tasks/:id` | Delete a task |
-| GET | `/tasks/search?keyword=api` | Search task text |
-| GET | `/tasks/assignee/:assignee` | Filter by assignee |
-| GET | `/reports/summary` | Task counts |
-| GET | `/reports/completed` | Completed tasks |
-| GET | `/reports/pending` | Tasks not yet completed |
+| GET | `/health` | Servis sağlık kontrolü |
+| GET | `/tasks` | Görev listesi; durum, öncelik, atanan kişi, sıralama ve sayfalama filtreleri |
+| POST | `/tasks` | Görev oluşturma |
+| GET | `/tasks/:id` | Görev ayrıntısı |
+| PATCH / PUT | `/tasks/:id` | Görev güncelleme |
+| DELETE | `/tasks/:id` | Görev silme |
+| GET | `/tasks/search?keyword=api` | Metin arama |
+| GET | `/tasks/assignee/:assignee` | Atanan kişiye göre listeleme |
+| GET | `/reports/summary` | Görev durum özeti |
+| GET | `/reports/completed` | Tamamlanan görevler |
+| GET | `/reports/pending` | Bekleyen görevler |
 
-### Create task example
+Öncelikler `low`, `medium`, `high`; durumlar `todo`, `in_progress`, `completed` değerlerini alır. Hatalı istekler HTTP 400 ile açıklanır.
 
-```json
-{
-  "title": "Plan release",
-  "description": "Prepare the first project release",
-  "priority": "high",
-  "assignee": "Musa"
-}
-```
+## Test ve veri saklama
 
-Allowed priorities are `low`, `medium`, `high`; statuses are `todo`, `in_progress`, `completed`. New tasks default to `todo`. Invalid payloads return HTTP 400 with details. Data is intentionally held in memory and resets when the server restarts.
+`npm test` CRUD, doğrulama, logger ve rapor senaryolarını çalıştırır. Postman koleksiyonu `postman/TaskFlow.postman_collection.json` içindedir. Kısa sistem özeti `docs/PROJECT_OVERVIEW.md` dosyasındadır.
 
-## Tests and submission artifacts
-
-- Run the smoke tests with `npm test`.
-- Import `postman/TaskFlow.postman_collection.json` into Postman. The collection covers the required CRUD requests.
-- `docs/PROJECT_OVERVIEW.md` contains the concise project scenario and system overview.
-
-Capture your own Postman screenshots after running the API; screenshots are not fabricated or included.
+Bu eğitim sürümünde kayıtlar bellekte tutulur; sunucu yeniden başlatıldığında örnek veri sıfırlanır. Kalıcı veri tabanı veya kimlik doğrulama kapsam dışıdır.
