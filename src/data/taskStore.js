@@ -68,6 +68,22 @@ export function createTaskStore(initialTasks = seedTasks) {
       tasks.set(id, updated);
       return structuredClone(updated);
     },
+    replace(id, input) {
+      const current = tasks.get(id);
+      if (!current) return null;
+
+      const replacement = {
+        id: current.id,
+        title: input.title.trim(),
+        description: input.description.trim(),
+        assignee: input.assignee.trim(),
+        status: input.status ?? "todo",
+        priority: input.priority,
+        createdAt: current.createdAt,
+      };
+      tasks.set(id, replacement);
+      return structuredClone(replacement);
+    },
     delete(id) {
       return tasks.delete(id);
     },

@@ -15,6 +15,7 @@ npm start
 ```
 
 API `http://localhost:3000` adresinde açılır. Geliştirme kipinde `npm run dev`, testlerde `npm test` kullanılır.
+Swagger UI: `http://localhost:3000/docs/`. Makinece okunabilir OpenAPI sözleşmesi: `http://localhost:3000/openapi.json`.
 
 ## Uç noktalar
 
@@ -36,6 +37,14 @@ API `http://localhost:3000` adresinde açılır. Geliştirme kipinde `npm run de
 
 ## Test ve veri saklama
 
-`npm test` CRUD, doğrulama, logger ve rapor senaryolarını çalıştırır. Postman koleksiyonu `postman/TaskFlow.postman_collection.json` içindedir. Kısa sistem özeti `docs/PROJECT_OVERVIEW.md` dosyasındadır.
+`npm test` CRUD, doğrulama, logger, raporlar, PUT/PATCH davranışı ve Swagger uçlarını doğrular. Postman koleksiyonu `postman/TaskFlow.postman_collection.json` içindedir. Önerilen okuma sırası ve katman açıklamaları `docs/LEARNING_GUIDE.md` dosyasındadır; proje senaryosu `docs/PROJECT_OVERVIEW.md` içindedir.
 
-Bu eğitim sürümünde kayıtlar bellekte tutulur; sunucu yeniden başlatıldığında örnek veri sıfırlanır. Kalıcı veri tabanı veya kimlik doğrulama kapsam dışıdır.
+## API tasarımı
+
+- `POST` yeni kaynak oluşturur ve `201` döndürür.
+- `PUT` düzenlenebilir alanların tamamını değiştirir; `PATCH` yalnızca gönderilen alanları günceller.
+- Liste yanıtları `{ data, count, total, page, limit }` biçimindedir; ayrıntı yanıtları `{ data }` kullanır.
+- Geçersiz gövde `400`, bulunmayan kaynak `404`, beklenmeyen hata `500` ile döner.
+- `GET /docs/` OpenAPI sözleşmesinden Swagger UI üretir; sözleşme `docs/openapi.json` içinde sürümlenir.
+
+Bu eğitim sürümünde kayıtlar bellekte tutulur; sunucu yeniden başlatıldığında örnek veri sıfırlanır. Kimlik doğrulama, kalıcı veri tabanı, rate limiting ve production dağıtımı kapsam dışıdır; gerçek serviste eklenmeleri gerekir.

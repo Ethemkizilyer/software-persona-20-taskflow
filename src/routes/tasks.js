@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { validateTask } from "../middleware/validateTask.js";
+import { validateTask, validateTaskListQuery } from "../middleware/validateTask.js";
 
 const priorityRank = { low: 1, medium: 2, high: 3 };
 
@@ -7,7 +7,13 @@ export function createTaskRouter(store) {
   const router = Router();
 
   router.get("/search", (req, res) => {
-    const keyword = String(req.query.keyword ?? "").trim().toLowerCase();
+    const keyword = typeof req.query.keyword === "string" ? req.query.keyword.trim().toLowerCase() : "";
+    if (!keyword || keyword.length > 100) {
+      return res.status(400).json({
+        error: "Validation failed.",
+        details: ["keyword must contain 1 to 100 characters."],
+      });
+    }
     const tasks = store.list().filter((task) =>
       `${task.title} ${task.description} ${task.assignee}`.toLowerCase().includes(keyword),
     );
@@ -20,7 +26,7 @@ export function createTaskRouter(store) {
     res.json({ data: tasks, count: tasks.length });
   });
 
-  router.get("/", (req, res) => {
+  router.get("/", validateTaskListQuery, (req, res) => {
     let tasks = store.list();
     for (const field of ["status", "priority"]) {
       if (req.query[field]) {
@@ -65,7 +71,7 @@ export function createTaskRouter(store) {
   });
 
   router.put("/:id", validateTask(), (req, res) => {
-    const task = store.update(req.params.id, req.body);
+    const task = store.replace(req.params.id, req.body);
     if (!task) return res.status(404).json({ error: "Task not found." });
     res.json({ data: task });
   });

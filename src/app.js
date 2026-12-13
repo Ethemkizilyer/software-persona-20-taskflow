@@ -1,14 +1,33 @@
+import { readFileSync } from "node:fs";
 import express from "express";
+import swaggerUi from "swagger-ui-express";
 import { createTaskStore } from "./data/taskStore.js";
 import { requestLogger } from "./middleware/requestLogger.js";
 import { createTaskRouter } from "./routes/tasks.js";
 
-export function createApp({ store = createTaskStore(), log = console.log } = {}) {
+const openApiDocument = JSON.parse(
+  readFileSync(new URL("../docs/openapi.json", import.meta.url), "utf8"),
+);
+
+export function createApp({
+  store = createTaskStore(),
+  log = console.log,
+  errorLog = console.error,
+} = {}) {
   const app = express();
 
   app.use(requestLogger(log));
   app.use(express.json({ limit: "100kb" }));
   app.get("/health", (_req, res) => res.json({ status: "ok", service: "TaskFlow API" }));
+  app.get("/openapi.json", (_req, res) => res.json(openApiDocument));
+  app.use(
+    "/docs",
+    swaggerUi.serve,
+    swaggerUi.setup(openApiDocument, {
+      customSiteTitle: "TaskFlow API - Swagger UI",
+      explorer: true,
+    }),
+  );
   app.use("/tasks", createTaskRouter(store));
   app.get("/reports/summary", (_req, res) => {
     const tasks = store.list();
@@ -32,7 +51,7 @@ export function createApp({ store = createTaskStore(), log = console.log } = {})
     if (error instanceof SyntaxError && "body" in error) {
       return res.status(400).json({ error: "Request body must contain valid JSON." });
     }
-    console.error(error);
+    errorLog(error);
     res.status(500).json({ error: "Internal server error." });
   });
 
