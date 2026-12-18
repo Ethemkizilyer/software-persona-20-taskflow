@@ -37,7 +37,7 @@ Swagger UI: `http://localhost:3000/docs/`. Makinece okunabilir OpenAPI sözleşm
 
 ## Test ve veri saklama
 
-`npm test` CRUD, doğrulama, logger, raporlar, PUT/PATCH davranışı ve Swagger uçlarını doğrular. Postman koleksiyonu `postman/TaskFlow.postman_collection.json` içindedir. Postman CLI ile alınan 6 istek / 9 assertion sonucunun YAML raporları ve doğrudan terminal ekran görüntüsü `postman/results/` ile `postman/evidence/` altındadır. Önerilen okuma sırası ve katman açıklamaları `docs/LEARNING_GUIDE.md` dosyasındadır; proje senaryosu `docs/PROJECT_OVERVIEW.md` içindedir.
+`npm test` CRUD, doğrulama, logger, raporlar, PUT/PATCH davranışı ve Swagger uçlarını doğrular. Postman koleksiyonu `postman/TaskFlow.postman_collection.json` içindedir. Postman Desktop Collection Runner ekran görüntüsü `postman/evidence/TaskFlow_Postman_Desktop_Run.png` dosyasında; 6 istek ve 9 assertion için makinece okunabilir CLI/YAML ek kanıtları `postman/results/` altındadır. Önerilen okuma sırası ve katman açıklamaları `docs/LEARNING_GUIDE.md` dosyasındadır; proje senaryosu `docs/PROJECT_OVERVIEW.md` içindedir.
 
 ## API tasarımı
 
