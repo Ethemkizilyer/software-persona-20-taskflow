@@ -1,0 +1,69 @@
+kind: postman-cli-collection-run-summary
+schemaVersion: 1
+runId: c54b7049-7660-47af-9e9a-667fcbe3537f
+state: completed
+generatedAt: '2026-12-18T19:06:18.433Z'
+files:
+  summary: taskflow-api-2026-12-18-22-06-17.collection-run-summary.yaml
+  executions: taskflow-api-2026-12-18-22-06-17.collection-run-executions.yaml
+meta:
+  collection:
+    id: 6ee416f1-aee0-4fdb-a350-3b8a35192c1f
+    name: TaskFlow API
+    description:
+      content: CRUD smoke tests for the TaskFlow REST API. Requests run in order and share the created task ID.
+      type: text/plain
+  environment:
+    id: 8f5f06b9-2a49-4c2f-ab30-98a06ede1328
+    name: null
+  started: '2026-12-18T19:06:17.864Z'
+  completed: '2026-12-18T19:06:18.433Z'
+  durationMs: 569
+environment:
+  cli:
+    version: 1.94.0
+    userAgent: Postman CLI/1.94.0
+    agent: devin_3000-14-30819_agent
+  system:
+    os:
+      type: Windows_NT
+      platform: win32
+      arch: x64
+      release: 10.0.26300
+    hardware:
+      cpus: 12
+      totalMemory: 16327942144
+  isCI: false
+  ci: null
+  git:
+    branch: null
+    commit: null
+    commitShort: null
+    remoteUrl: null
+    dirty: true
+stats:
+  iterations:
+    executed: 1
+    errors: 0
+  executedRequests:
+    executed: 6
+    errors: 0
+  prerequestScripts:
+    executed: 0
+    errors: 0
+  postresponseScripts:
+    executed: 6
+    errors: 0
+  tests:
+    executed: 9
+    failed: 0
+  timeStats:
+    responseAverage: 7.333333333333333
+    responseMin: 2
+    responseMax: 32
+    responseStandardDeviation: 11.055415967851333
+transfers:
+  responseTotal: 1387
+failures: []
+executionsRecorded: 6
+simulation: null

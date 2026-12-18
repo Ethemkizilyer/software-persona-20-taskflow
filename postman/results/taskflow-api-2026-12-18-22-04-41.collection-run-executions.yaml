@@ -1,0 +1,470 @@
+---
+kind: postman-cli-collection-run-executions
+schemaVersion: 1
+runId: 1ff0eb02-9fa6-4325-bf57-b255a7ad2a7d
+summaryFile: taskflow-api-2026-12-18-22-04-41.collection-run-summary.yaml
+collection:
+  id: a4d75de2-3d2d-4f57-9df6-f0b0946c3652
+  name: TaskFlow API
+generatedAt: '2026-12-18T19:04:42.102Z'
+---
+iteration: 0
+cursorRef: 9b9c9d53-d8ba-435c-9a3c-42049fa9bd1d
+item:
+  id: e1cdd978-c5d0-4ba9-a769-34a7e692a06d
+  name: List tasks
+  folders:
+    - List tasks
+  fullName: List tasks
+  parent:
+    id: a4d75de2-3d2d-4f57-9df6-f0b0946c3652
+    name: TaskFlow API
+    folders: []
+request:
+  method: GET
+  url:
+    protocol: http
+    port: '3000'
+    path:
+      - tasks
+    host:
+      - localhost
+    query: []
+    variable: []
+  headers:
+    - key: User-Agent
+      value: PostmanRuntime/7.56.2
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: 261ac43d-919f-4095-ba92-86ce875348bd
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+response:
+  id: cc474b37-fe3f-447f-bf7e-aabdf196fa1c
+  code: 200
+  status: OK
+  responseTime: 18
+  responseSize: 701
+  headers:
+    - key: X-Powered-By
+      value: Express
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '701'
+    - key: ETag
+      value: W/"2bd-OEeYFm6oG14rIppnUmOAyM9tdSA"
+    - key: Date
+      value: Fri, 18 Dec 2026 19:04:42 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"data":[{"id":"task-001","title":"API gereksinimlerini netlestir","description":"Gorev modulu endpoint ve alan listesini tamamla.","assignee":"Musa","status":"in_progress","priority":"high","createdAt":"2026-12-01T09:00:00.000Z"},{"id":"task-002","title":"Postman koleksiyonunu hazirla","description":"CRUD isteklerini ve beklenen yanitlari kaydet.","assignee":"Ayse","status":"todo","priority":"medium","createdAt":"2026-12-02T10:30:00.000Z"},{"id":"task-003","title":"README kurulum adimlarini yaz","description":"Gelistirici icin calistirma notlarini tamamla.","assignee":"Musa","status":"completed","priority":"low","createdAt":"2026-12-03T14:15:00.000Z"}],"count":3,"total":3,"page":1,"limit":3}'
+tests:
+  - name: returns HTTP 200
+    status: passed
+  - name: returns a task array and count
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: 99430b7f-9a23-45bf-940b-4bb47c663c44
+item:
+  id: e21dd372-a7e2-4ef7-a1d4-8bed827b305d
+  name: Create task
+  folders:
+    - Create task
+  fullName: Create task
+  parent:
+    id: a4d75de2-3d2d-4f57-9df6-f0b0946c3652
+    name: TaskFlow API
+    folders: []
+request:
+  method: POST
+  url:
+    protocol: http
+    port: '3000'
+    path:
+      - tasks
+    host:
+      - localhost
+    query: []
+    variable: []
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: User-Agent
+      value: PostmanRuntime/7.56.2
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: bb3b385e-e3ef-40e5-80ea-8f7a5d368b06
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Content-Length
+      value: '127'
+      system: true
+  body:
+    mode: raw
+    raw: |-
+      {
+        "title": "Prepare sprint demo",
+        "description": "Review the team task board",
+        "priority": "high",
+        "assignee": "Musa"
+      }
+response:
+  id: 16d46570-6f44-4390-a47e-34d67235a1f5
+  code: 201
+  status: Created
+  responseTime: 36
+  responseSize: 218
+  headers:
+    - key: X-Powered-By
+      value: Express
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '218'
+    - key: ETag
+      value: W/"da-mDA8Zz1DWusPzlQJ9BBFHtvZKE0"
+    - key: Date
+      value: Fri, 18 Dec 2026 19:04:42 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"data":{"id":"ad99bce8-edef-4aeb-823b-0894a3f4e79a","title":"Prepare sprint demo","description":"Review the team task board","assignee":"Musa","status":"todo","priority":"high","createdAt":"2026-12-18T19:04:42.523Z"}}'
+tests:
+  - name: creates a task with HTTP 201
+    status: passed
+  - name: returns a generated task ID
+    status: passed
+  - name: applies the default status
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: 3770306a-bbf7-4e07-bec8-adc90717d02d
+item:
+  id: 22592986-bf54-4046-9525-e4f59757d943
+  name: Get task detail
+  folders:
+    - Get task detail
+  fullName: Get task detail
+  parent:
+    id: a4d75de2-3d2d-4f57-9df6-f0b0946c3652
+    name: TaskFlow API
+    folders: []
+request:
+  method: GET
+  url:
+    protocol: http
+    port: '3000'
+    path:
+      - tasks
+      - ad99bce8-edef-4aeb-823b-0894a3f4e79a
+    host:
+      - localhost
+    query: []
+    variable: []
+  headers:
+    - key: User-Agent
+      value: PostmanRuntime/7.56.2
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: 002df418-fcda-4e8d-a953-4d1e4a6414d6
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+response:
+  id: b40e8cd2-cc0a-4dd8-9086-a30357a21760
+  code: 200
+  status: OK
+  responseTime: 3
+  responseSize: 218
+  headers:
+    - key: X-Powered-By
+      value: Express
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '218'
+    - key: ETag
+      value: W/"da-mDA8Zz1DWusPzlQJ9BBFHtvZKE0"
+    - key: Date
+      value: Fri, 18 Dec 2026 19:04:42 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"data":{"id":"ad99bce8-edef-4aeb-823b-0894a3f4e79a","title":"Prepare sprint demo","description":"Review the team task board","assignee":"Musa","status":"todo","priority":"high","createdAt":"2026-12-18T19:04:42.523Z"}}'
+tests:
+  - name: returns HTTP 200 for the created task
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: 11c9e8ac-99b4-467f-a877-03bebf377b09
+item:
+  id: 090aaa5b-5212-4ddc-a080-673b59c76298
+  name: Update task
+  folders:
+    - Update task
+  fullName: Update task
+  parent:
+    id: a4d75de2-3d2d-4f57-9df6-f0b0946c3652
+    name: TaskFlow API
+    folders: []
+request:
+  method: PATCH
+  url:
+    protocol: http
+    port: '3000'
+    path:
+      - tasks
+      - ad99bce8-edef-4aeb-823b-0894a3f4e79a
+    host:
+      - localhost
+    query: []
+    variable: []
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: User-Agent
+      value: PostmanRuntime/7.56.2
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: 042cd9dc-177e-41ec-af12-8c230b553429
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Content-Length
+      value: '27'
+      system: true
+  body:
+    mode: raw
+    raw: |-
+      {
+        "status": "completed"
+      }
+response:
+  id: afe4aa11-7fae-4b74-8023-c992d3975212
+  code: 200
+  status: OK
+  responseTime: 5
+  responseSize: 223
+  headers:
+    - key: X-Powered-By
+      value: Express
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '223'
+    - key: ETag
+      value: W/"df-tGBf+CFlYdzGWx0lA6my+nDDmRE"
+    - key: Date
+      value: Fri, 18 Dec 2026 19:04:42 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"data":{"id":"ad99bce8-edef-4aeb-823b-0894a3f4e79a","title":"Prepare sprint demo","description":"Review the team task board","assignee":"Musa","status":"completed","priority":"high","createdAt":"2026-12-18T19:04:42.523Z"}}'
+tests:
+  - name: updates the task
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: 7f8f9f17-e56c-437c-96d3-06823b7dade4
+item:
+  id: 3ae52b62-ef00-4244-bc54-9b7de072763c
+  name: Delete task
+  folders:
+    - Delete task
+  fullName: Delete task
+  parent:
+    id: a4d75de2-3d2d-4f57-9df6-f0b0946c3652
+    name: TaskFlow API
+    folders: []
+request:
+  method: DELETE
+  url:
+    protocol: http
+    port: '3000'
+    path:
+      - tasks
+      - ad99bce8-edef-4aeb-823b-0894a3f4e79a
+    host:
+      - localhost
+    query: []
+    variable: []
+  headers:
+    - key: User-Agent
+      value: PostmanRuntime/7.56.2
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: ccb158bf-c8ed-484e-8bc4-c05a628062d0
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+response:
+  id: c9e68d39-7ec0-4ef1-9f9d-9a1a834d5e6b
+  code: 204
+  status: No Content
+  responseTime: 2
+  responseSize: null
+  headers:
+    - key: X-Powered-By
+      value: Express
+    - key: Date
+      value: Fri, 18 Dec 2026 19:04:42 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: ''
+tests:
+  - name: deletes the task with HTTP 204
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: bdcdbbe7-e60e-45f4-85f6-3edc42ed3e50
+item:
+  id: e548730d-6fdb-4345-894e-9e0127c01e4c
+  name: Confirm task is deleted
+  folders:
+    - Confirm task is deleted
+  fullName: Confirm task is deleted
+  parent:
+    id: a4d75de2-3d2d-4f57-9df6-f0b0946c3652
+    name: TaskFlow API
+    folders: []
+request:
+  method: GET
+  url:
+    protocol: http
+    port: '3000'
+    path:
+      - tasks
+      - ad99bce8-edef-4aeb-823b-0894a3f4e79a
+    host:
+      - localhost
+    query: []
+    variable: []
+  headers:
+    - key: User-Agent
+      value: PostmanRuntime/7.56.2
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: 9bed8b2f-c9f4-4020-a56a-cc2eca8e17cc
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+response:
+  id: c409e217-0850-44e2-9464-121d72f7b7c0
+  code: 404
+  status: Not Found
+  responseTime: 2
+  responseSize: 27
+  headers:
+    - key: X-Powered-By
+      value: Express
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '27'
+    - key: ETag
+      value: W/"1b-U+IGTUOxefCZ4+1oh0S4K+JnPeM"
+    - key: Date
+      value: Fri, 18 Dec 2026 19:04:42 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"error":"Task not found."}'
+tests:
+  - name: deleted task returns HTTP 404
+    status: passed
+errors: []
