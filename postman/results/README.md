@@ -14,6 +14,4 @@ The collection exercises list, create, detail, update, delete, and the
 not-found response after deletion. The YAML run output is machine-readable
 execution evidence. `../evidence/TaskFlow_Postman_Desktop_Run.png` is a
 direct capture of the Postman Desktop Collection Runner showing all six
-requests and the 9/9 passing assertions. `TaskFlow_Postman_CLI_Run.png` is
-supplementary evidence from the bundled Postman CLI at
-`../evidence/TaskFlow_Postman_CLI_Run.png`.
+requests and the 9/9 passing assertions.
